@@ -19,8 +19,9 @@ Describe 'ScriptAnalyzer' {
 
 Describe 'ScriptAnalyzer issues found' {
 	Context '<Script>' -ForEach $analyzerScripts -AllowNullOrEmptyForEach {
-		# -AllowNullOrEmptyForEach on the Context does not cover this one: with no issues at all the
-		# Context body is still discovered once, and $Issues is empty there.
+		# With no findings $analyzerScripts still holds one item, because ForEach-Object runs its body
+		# once for $null, so this block is discovered with $Issues empty. The flag on the Context does
+		# not cover a -ForEach nested inside it.
 		It 'On line: <_.Line> - <_.Message>' -ForEach $Issues -AllowNullOrEmptyForEach {
 			$true | Should -Be $False
 		}
